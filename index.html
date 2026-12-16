@@ -181,5 +181,50 @@
     }
 </script>
 
+<!-- Ninsoare de Craciun -->
+<canvas id="ninsoare" style="position:fixed;inset:0;pointer-events:none;z-index:9999"></canvas>
+<script>
+(function () {
+  var canvas = document.getElementById('ninsoare');
+  var ctx = canvas.getContext('2d');
+  var fulgi = [];
+  var NUMAR = 140;
+  function redimensioneaza() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  redimensioneaza();
+  window.addEventListener('resize', redimensioneaza);
+  for (var i = 0; i < NUMAR; i++) {
+    fulgi.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 3 + 1,
+      viteza: Math.random() * 1.2 + 0.4,
+      leganare: Math.random() * Math.PI * 2,
+      amplitudine: Math.random() * 0.8 + 0.2
+    });
+  }
+  function deseneaza() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.beginPath();
+    for (var i = 0; i < fulgi.length; i++) {
+      var f = fulgi[i];
+      ctx.moveTo(f.x, f.y);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      f.y += f.viteza;
+      f.leganare += 0.01;
+      f.x += Math.sin(f.leganare) * f.amplitudine;
+      if (f.y > canvas.height + 5) { f.y = -5; f.x = Math.random() * canvas.width; }
+      if (f.x > canvas.width + 5) f.x = -5;
+      if (f.x < -5) f.x = canvas.width + 5;
+    }
+    ctx.fill();
+    requestAnimationFrame(deseneaza);
+  }
+  deseneaza();
+})();
+</script>
 </body>
 </html>
