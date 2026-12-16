@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recepția de Gardă - Doza de Umor Negru</title>
+    <style>
+        :root {
+            --bg-color: #121214;
+            --card-bg: #1e1e24;
+            --gold: #d4af37;
+            --text-main: #f0f0f5;
+            --text-muted: #a0a0b0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        header {
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .hotel-badge {
+            display: inline-block;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin: 5px 0;
+            color: #fff;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .joke-card {
+            background-color: var(--card-bg);
+            border-left: 4px solid var(--gold);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: left;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease;
+        }
+
+        .joke-category {
+            font-size: 0.75rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .joke-text {
+            font-size: 1.05rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .btn-bell {
+            background-color: var(--gold);
+            color: #121214;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px 0 30px 0;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .btn-bell:active {
+            transform: scale(0.96);
+        }
+
+        footer {
+            margin-top: auto;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="hotel-badge">🛎️ Check-in la Umor Negru</span>
+        <h1>Jurnalul de Recepție</h1>
+        <div class="subtitle">Ediția Săptămânii #1 • Doză zilnică de supraviețuire</div>
+    </header>
+
+    <button class="btn-bell" onclick="sunetClopotel()">🔔 Sună la Recepție pentru o glumă random</button>
+
+    <div id="featured-joke" class="joke-card" style="display:none; border-left-color: #e63946;">
+        <span class="joke-category">🎲 Extragere Rapidă</span>
+        <p class="joke-text" id="featured-text"></p>
+    </div>
+
+    <div id="jokes-list">
+        <!-- AICI SE MODIFICĂ TEXTELE SĂPTĂMÂNAL -->
+        
+        <div class="joke-card">
+            <span class="joke-category">🏨 Viața la Recepție</span>
+            <p class="joke-text">— Bună ziua, aveți camere libere?<br>
+            — Sigur, câte nopți?<br>
+            — Una singură, dar vreau să fac check-out-ul mâine la ora 19:00, fără să plătesc în plus, și dacă se poate să mutați piscina mai la umbră.<br>
+            — Desigur, doriți și o lopată să vă îngropați așteptările sau le rezolvăm noi la subsol?</p>
+        </div>
+
+        <div class="joke-card">
+            <span class="joke-category">⚰️ Umor Morbid</span>
+            <p class="joke-text">Un turist coboară nervos la recepție la 3 dimineața:<br>
+            — Domnișoară, în camera mea bântuie o fantomă!<br>
+            — Imposibil, domnule. Avem politică strictă: niciun oaspete nu pleacă de aici fără să-și achite nota de plată, nici măcar pe lumea cealaltă.</p>
+        </div>
+
+        <div class="joke-card">
+            <span class="joke-category">☕ Pauza de Cafea</span>
+            <p class="joke-text">Diferența dintre o cană de cafea fierbinte și un client nervos la check-in? Cafeaua, la un moment dat, se mai și răcește. Clientul se răcește doar dacă îl uiți în camera frigorifică de la bucătărie.</p>
+        </div>
+
+        <div class="joke-card">
+            <span class="joke-category">🛎️ Clasic de Hotel</span>
+            <p class="joke-text">Un tip sună la recepție:<br>
+            — Vă rog să trimiteți pe cineva imediat! Am o ceartă groaznică cu soția și spune că o să sară pe fereastră!<br>
+            — Domnule, îmi pare rău, dar asta este o problemă personală.<br>
+            — Da, dar fereastra nu se deschide și asta e o problemă de mentenanță!</p>
+        </div>
+
+        <!-- FINAL ZONĂ DE MODIFICAT -->
+    </div>
+
+    <footer>
+        Scanează cana ori de câte ori simți că îți pierzi răbdarea.<br>
+        Actualizat săptămânal • Rezervat exclusiv pentru tine.
+    </footer>
+</div>
+
+<script>
+    function sunetClopotel() {
+        const cards = document.querySelectorAll('#jokes-list .joke-text');
+        const randomIndex = Math.floor(Math.random() * cards.length);
+        const featuredBox = document.getElementById('featured-joke');
+        const featuredText = document.getElementById('featured-text');
+        
+        featuredText.innerHTML = cards[randomIndex].innerHTML;
+        featuredBox.style.display = 'block';
+        featuredBox.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
