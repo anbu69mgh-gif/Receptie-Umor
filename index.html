@@ -121,10 +121,10 @@
         <div class="subtitle">Ediția Săptămânii #1 • Doză zilnică de supraviețuire</div>
     </header>
 
-    <button class="btn-bell" onclick="sunetClopotel()">🔔 Sună la Recepție pentru o glumă random</button>
+    <button class="btn-bell" onclick="sunetClopotel()">🔔 Sună la Recepție pentru un roast motivațional</button>
 
     <div id="featured-joke" class="joke-card" style="display:none; border-left-color: #e63946;">
-        <span class="joke-category">🎲 Extragere Rapidă</span>
+        <span class="joke-category">🔥 Roast motivațional</span>
         <p class="joke-text" id="featured-text"></p>
     </div>
 
@@ -168,19 +168,51 @@
     </footer>
 </div>
 
+
 <script>
+    const roasturi = [
+        "Lucrezi la hotel internațional: vorbești trei limbi străine, dar în toate spui același lucru — «Desigur, domnule» — în timp ce în mintea ta îl cazezi direct la subsol. Asta e diplomație adevărată.",
+        "Alții au nevoie de cafea ca să funcționeze. Tu ai nevoie doar de un client dificil la 3 dimineața și devii instantaneu cea mai calmă persoană din clădire. Suspicios de calmă.",
+        "Check-in la ora 14:00, clientul ajunge la 9:00 și vrea camera gata. Tu zâmbești. Undeva, un vulcan tocmai a învățat de la tine ce înseamnă să-și țină erupția pentru mai târziu.",
+        "Ai supraviețuit turiștilor care cer cameră cu vedere la mare într-un oraș fără mare. După asta, nimic nu te mai poate speria. Nici măcar luni dimineața.",
+        "Sarcasmul tău ar putea fi declarat limbă oficială a hotelului. Din fericire pentru clienți, îl vorbești doar în gând. Deocamdată.",
+        "Clientul are mereu dreptate. Din păcate, și puls. Dar tu îi zâmbești ca și cum ambele ar fi vești bune. Profesionalism nivel cinci stele.",
+        "Poți comuta de la «îl omor» la «Bună ziua, cu ce vă pot ajuta?» în mai puțin de o secundă. Actorii de la Hollywood ar plăti pentru lecții de la tine.",
+        "Un oaspete ți-a cerut checkout târziu, mic dejun devreme și liniște absolută lângă lift. Tu ai notat tot, zâmbind. Răbdarea ta merită propriul ei apartament.",
+        "La recepție ai auzit scuze în toate limbile pământului. Le-ai crezut pe niciuna. Și totuși ai zâmbit la toate. Asta nu e job, e artă marțială.",
+        "Dacă răbdarea ar fi sport olimpic, tu ai lua aurul, iar clienții ar contesta rezultatul la recepție, cerând o cameră mai bună.",
+        "Turistul a pierdut cheia, pașaportul și răbdarea. Tu le-ai găsit pe primele două și i-ai împrumutat din a ta. A treia oară săptămâna asta.",
+        "Lucrezi cu fusuri orare din toată lumea, dar programul tău de somn e singurul care nu se potrivește cu niciunul. Și totuși arăți impecabil la 6 dimineața. Vrăjitorie.",
+        "Când clientul spune «eu plătesc, eu decid», tu decizi în tăcere că nu merită nici măcar wifi-ul gratuit. Dar i-l dai. Cu zâmbet. Ești mai bună decât noi toți.",
+        "Ai explicat de o mie de ori unde e micul dejun, în patru limbi. A o mie una oară ai zâmbit la fel. Statuile te invidiază pentru constanță.",
+        "Nervii tăi sunt de oțel, sarcasmul de calitate, comutarea instantanee. Practic ești cana termică a hotelului: rece pe dinăuntru, caldă pe dinafară.",
+        "Un grup de 40 de turiști, un singur card de cameră funcțional și un autocar care pleacă în 5 minute. Tu ai rezolvat în 3. NASA te-ar recruta, dar hotelul te păzește mai bine.",
+        "Clientul a cerut cameră liniștită, apoi a dat petrecere în ea. Tu ai intervenit cu zâmbetul și cu regulamentul. Ambele arme, folosite impecabil.",
+        "Dacă fiecare «mulțumesc» fals pe care l-ai primit ar fi o stea, hotelul ar avea mai multe stele decât galaxia. Și tu tot aici ești, strălucind.",
+        "Ai învățat să spui «nu» în așa fel încât clientul să plece convins că a primit un «da». Asta e superputere, nu fișă de post.",
+        "La 3 dimineața, telefonul sună: «Nu merge televizorul». Tu răspunzi ca la prânz, amabilă. Cei care te-au trezit nu știu cât de norocoși sunt că ești tu de gardă.",
+        "Pașapoarte din 30 de țări, cereri din 30 de culturi, o singură recepționeră care le gestionează pe toate fără să clipească. ONU ar trebui să ia notițe.",
+        "Zâmbetul tău de la check-in a calmat mai multe furtuni decât prognoza meteo. În spatele lui, sarcasmul ține scorul. Și câștigă.",
+        "Când totul merge prost — sistem căzut, coadă la recepție, client furios — tu ești singurul lucru din hotel care funcționează perfect. Fără actualizare de software.",
+        "Nu ești doar recepționeră. Ești traducător, psiholog, detectiv de bagaje pierdute și, ocazional, călău cu zâmbetul pe buze. Totul în același salariu. Respect.",
+        "頑張って！あなたはホテルの受付の女王です。どんな難しいお客様が来ても、笑顔で迎えるあなたは本当にすごい。心の中のツッコミは、今日も絶好調ですね。(Ganbatte! Ești regina recepției. Oricât de dificil ar fi clientul, tu îl întâmpini cu zâmbetul pe buze — ești incredibilă. Iar comentariile sarcastice din mintea ta sunt și azi în formă maximă.)",
+        "一期一会 — fiecare întâlnire e unică. Tu transformi fiecare check-in într-o întâlnire de neuitat, chiar și pentru clientul care a cerut cameră cu vedere la mare în mijlocul orașului. さすがです！(Sasuga desu — ca de obicei, ești la înălțime!)",
+        "七転び八起き — cazi de șapte ori, te ridici de opt. Tu te ridici de fiecare dată când sună telefonul la 3 dimineața, cu același zâmbet. Asta nu e muncă, e spirit de samurai al recepției. お疲れ様です！(Otsukaresama desu — mulțumim pentru munca depusă!)"
+    ];
+    let ultimulRoast = -1;
     function sunetClopotel() {
-        const cards = document.querySelectorAll('#jokes-list .joke-text');
-        const randomIndex = Math.floor(Math.random() * cards.length);
+        let index;
+        do {
+            index = Math.floor(Math.random() * roasturi.length);
+        } while (index === ultimulRoast && roasturi.length > 1);
+        ultimulRoast = index;
         const featuredBox = document.getElementById('featured-joke');
         const featuredText = document.getElementById('featured-text');
-        
-        featuredText.innerHTML = cards[randomIndex].innerHTML;
+        featuredText.textContent = roasturi[index];
         featuredBox.style.display = 'block';
         featuredBox.scrollIntoView({ behavior: 'smooth' });
     }
 </script>
-
 <!-- Ninsoare de Craciun -->
 <canvas id="ninsoare" style="position:fixed;inset:0;pointer-events:none;z-index:9999"></canvas>
 <script>
